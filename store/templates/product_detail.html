@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+
+<style>
+    .box {
+        width: 800px;
+        margin: 50px auto;
+        background: white;
+        padding: 20px;
+        display: flex;
+        gap: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .box img {
+        width: 350px;
+        height: 400px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+    .price {
+        color: green;
+        font-size: 22px;
+        font-weight: bold;
+    }
+    .btn {
+        padding: 10px 20px;
+        background: black;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    .btn:hover { background: #444; }
+</style>
+
+<div class="box">
+
+    <div>
+        <img src="{{ product.image.url }}">
+    </div>
+
+    <div>
+        <h2>{{ product.name }}</h2>
+        <p class="price">₹ {{ product.price }}</p>
+        <p>{{ product.description }}</p>
+
+        <a href="{% url 'add_to_cart' product.id %}">
+            <button class="btn">Add to Cart</button>
+        </a>
+    </div>
+
+</div>
+<h3>Recommended Products</h3>
+
+<div style="display:flex; gap:20px;">
+    {% for p in related_products %}
+        <div style="border:1px solid #ddd; padding:10px; width:150px;">
+            <img src="{{ p.image.url }}" width="100%">
+            <p>{{ p.name }}</p>
+            <p>₹ {{ p.price }}</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

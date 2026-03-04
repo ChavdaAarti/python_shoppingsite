@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}My Shopping Site{% endblock %}</title>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div style="background:black; padding:15px; display:flex; gap:20px;">
+    
+    <a href="{% url 'home' %}" style="color:white; text-decoration:none;">
+        Home
+    </a>
+
+    <!-- Categories -->
+    {% for cat in categories %}
+        <a href="{% url 'category_products' cat.id %}" 
+           style="color:white; text-decoration:none;">
+            {{ cat.name }}
+        </a>
+    {% endfor %}
+
+    <a href="{% url 'cart' %}" style="color:white; text-decoration:none;">
+        🛒 Cart
+    </a>
+
+</div>
+
+<!-- PAGE CONTENT -->
+<div style="padding:20px;">
+    {% block content %}
+    {% endblock %}
+</div>
+
+</body>
+</html>
